@@ -412,6 +412,14 @@ dialog.lb button{width:48px;height:48px;border-radius:50%;border:0;background:#f
   .glow{animation:none}
   @view-transition{navigation:none}
 }
+/* Variant switcher (demo only) */
+.vswitch{position:fixed;right:12px;bottom:calc(var(--bar-h) + 18px + env(safe-area-inset-bottom));z-index:58;display:flex;align-items:center;gap:2px;padding:4px 4px 4px 12px;border-radius:999px;background:#1F1A14;color:#fff;box-shadow:0 6px 20px rgb(0 0 0 / .3);font:600 12px/1 var(--sans)}
+.vswitch span{margin-right:6px;opacity:.8}
+.vswitch a{display:grid;place-items:center;min-width:40px;min-height:40px;border-radius:50%;color:#fff;text-decoration:none;font-size:14px;transition:background var(--fast)}
+.vswitch a:hover{background:rgb(255 255 255 / .12)}
+.vswitch a[aria-current]{background:#D6A317;color:#1F1A14}
+.vswitch a:focus-visible{outline:2px solid #5CC8D4;outline-offset:1px}
+@media(min-width:1024px){.vswitch{bottom:20px;right:20px}}
 </style>
 <script src="../assets/app.js" defer></script>
 </head>
@@ -437,41 +445,41 @@ dialog.lb button{width:48px;height:48px;border-radius:50%;border:0;background:#f
 </div>
 <main id="tresc">
 
-<section class="phero"><div class="wrap">
- <p class="crumbs"><a href="../">Strona główna</a> / Kontakt i rezerwacja</p>
- <p class="label">Kontakt i rezerwacja</p><h1>Zapytaj o wolny termin</h1>
- <p class="lead">Wyślij zapytanie, a recepcja odpisze z dostępnością i ceną. W fazie 2 w tym miejscu pojawi się rezerwacja online z płatnością.</p>
-</div></section>
-<section class="section" style="padding-top:8px"><div class="wrap room-layout">
- <div id="formularz">
-  <form novalidate onsubmit="return false" aria-labelledby="form-h">
-   <h2 id="form-h" class="sr-only">Formularz zapytania</h2>
-   <div class="form">
-    <div class="field"><label for="przyjazd">Przyjazd</label><input id="przyjazd" type="date" required></div>
-    <div class="field"><label for="wyjazd">Wyjazd</label><input id="wyjazd" type="date" required></div>
-    <div class="field"><span style="font-weight:650;font-size:15px" id="dor">Dorośli</span><div class="stepper" data-min="1" data-max="8" role="group" aria-labelledby="dor"><button type="button" data-d="-1" aria-label="Mniej dorosłych">−</button><output aria-live="polite">2</output><button type="button" data-d="1" aria-label="Więcej dorosłych">+</button><input type="hidden" name="dorosli" value="2"></div></div>
-    <div class="field"><span style="font-weight:650;font-size:15px" id="dz">Dzieci</span><div class="stepper" data-min="0" data-max="6" role="group" aria-labelledby="dz"><button type="button" data-d="-1" aria-label="Mniej dzieci">−</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Więcej dzieci">+</button><input type="hidden" name="dzieci" value="0"></div></div>
-    <div class="field full"><label for="pokoj">Pokój</label><select id="pokoj"><option value="">Bez preferencji</option><option value="standard">Standard</option><option value="superior">Superior</option><option value="deluxe">Deluxe (3*)</option></select></div>
-    <fieldset class="field full" style="border:0;padding:0;margin:0"><legend style="font-weight:650;font-size:15px;margin-bottom:6px">Cel pobytu</legend><div class="seg">
-     <label><input type="radio" name="cel" value="wypoczynek" checked><span>Wypoczynek</span></label><label><input type="radio" name="cel" value="spa"><span>SPA i termy</span></label><label><input type="radio" name="cel" value="rodzina"><span>Z dziećmi</span></label><label><input type="radio" name="cel" value="firma"><span>Służbowo</span></label></div></fieldset>
-    <div class="field"><label for="imie">Imię i nazwisko</label><input id="imie" autocomplete="name" required></div>
-    <div class="field"><label for="tel">Telefon</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
-    <div class="field full"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required><span class="hint">Odpowiemy na ten adres.</span></div>
-    <div class="field full"><label for="msg">Wiadomość (opcjonalnie)</label><textarea id="msg"></textarea></div>
-    <label class="check full"><input type="checkbox" required> <span>Zgadzam się na kontakt w sprawie zapytania. <span class="ph">treść zgody i link do polityki prywatności: do przygotowania z prawnikiem</span></span></label>
-    <div class="full"><button class="btn btn-lg" id="wyslij" type="submit" style="width:100%">Wyślij zapytanie <span class="arr">→</span></button><p class="hint" style="font-size:13px;color:var(--muted);margin:8px 0 0">DEMO: formularz niczego nie wysyła.</p></div>
-   </div>
-  </form>
-  <div class="success" role="status"><svg viewBox="0 0 60 60" fill="none" stroke="#4A6644" stroke-width="3"><circle cx="30" cy="30" r="25"/><path d="M19 31l7 7 15-16" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 tabindex="-1">Dziękujemy!</h2><p style="margin-inline:auto">To tylko demo, więc nic nie zostało wysłane. W prawdziwej wersji zapytanie trafi na kontakt@gosciniecuniejow.pl.</p></div>
- </div>
- <aside class="contact-cards stagger">
-  <a class="ccard" href="tel:+48632888628"><span class="ic">☎</span><span><small>Telefon</small>+48 63 28 88 628</span></a>
-  <a class="ccard" href="mailto:kontakt@gosciniecuniejow.pl"><span class="ic">✉</span><span><small>E-mail</small>kontakt@gosciniecuniejow.pl</span></a>
-  <a class="ccard" href="https://www.google.com/maps/search/?api=1&query=Go%C5%9Bciniec+Uniej%C3%B3w+Sienkiewicza+137" rel="noopener"><span class="ic">⌖</span><span><small>Adres</small>ul. Sienkiewicza 137, 99-210 Uniejów</span></a>
-  <div class="map"><div><div class="pin"></div><b>Gościniec Uniejów</b><p style="margin:6px auto 0;font-size:14px">Statyczna mapa (do wygenerowania)</p></div></div>
- </aside>
-</div></section>
-
+    <section class="phero"><div class="wrap">
+     <p class="crumbs"><a href="../">Strona główna</a> / Kontakt i rezerwacja</p>
+     <p class="label">Kontakt i rezerwacja</p><h1>Zapytaj o wolny termin</h1>
+     <p class="lead">Wyślij zapytanie, a recepcja odpisze z dostępnością i ceną. W fazie 2 w tym miejscu pojawi się rezerwacja online z płatnością.</p>
+    </div></section>
+    <section class="section" style="padding-top:8px"><div class="wrap room-layout">
+     <div id="formularz">
+      <form novalidate onsubmit="return false" aria-labelledby="form-h">
+       <h2 id="form-h" class="sr-only">Formularz zapytania</h2>
+       <div class="form">
+        <div class="field"><label for="przyjazd">Przyjazd</label><input id="przyjazd" type="date" required></div>
+        <div class="field"><label for="wyjazd">Wyjazd</label><input id="wyjazd" type="date" required></div>
+        <div class="field"><span style="font-weight:650;font-size:15px" id="dor">Dorośli</span><div class="stepper" data-min="1" data-max="8" role="group" aria-labelledby="dor"><button type="button" data-d="-1" aria-label="Mniej dorosłych">−</button><output aria-live="polite">2</output><button type="button" data-d="1" aria-label="Więcej dorosłych">+</button><input type="hidden" name="dorosli" value="2"></div></div>
+        <div class="field"><span style="font-weight:650;font-size:15px" id="dz">Dzieci</span><div class="stepper" data-min="0" data-max="6" role="group" aria-labelledby="dz"><button type="button" data-d="-1" aria-label="Mniej dzieci">−</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Więcej dzieci">+</button><input type="hidden" name="dzieci" value="0"></div></div>
+        <div class="field full"><label for="pokoj">Pokój</label><select id="pokoj"><option value="">Bez preferencji</option><option value="standard">Standard</option><option value="superior">Superior</option><option value="deluxe">Deluxe (3*)</option></select></div>
+        <fieldset class="field full" style="border:0;padding:0;margin:0"><legend style="font-weight:650;font-size:15px;margin-bottom:6px">Cel pobytu</legend><div class="seg">
+         <label><input type="radio" name="cel" value="wypoczynek" checked><span>Wypoczynek</span></label><label><input type="radio" name="cel" value="spa"><span>SPA i termy</span></label><label><input type="radio" name="cel" value="rodzina"><span>Z dziećmi</span></label><label><input type="radio" name="cel" value="firma"><span>Służbowo</span></label></div></fieldset>
+        <div class="field"><label for="imie">Imię i nazwisko</label><input id="imie" autocomplete="name" required></div>
+        <div class="field"><label for="tel">Telefon</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="field full"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required><span class="hint">Odpowiemy na ten adres.</span></div>
+        <div class="field full"><label for="msg">Wiadomość (opcjonalnie)</label><textarea id="msg"></textarea></div>
+        <label class="check full"><input type="checkbox" required> <span>Zgadzam się na kontakt w sprawie zapytania. <span class="ph">treść zgody i link do polityki prywatności: do przygotowania z prawnikiem</span></span></label>
+        <div class="full"><button class="btn btn-lg" id="wyslij" type="submit" style="width:100%">Wyślij zapytanie <span class="arr">→</span></button><p class="hint" style="font-size:13px;color:var(--muted);margin:8px 0 0">DEMO: formularz niczego nie wysyła.</p></div>
+       </div>
+      </form>
+      <div class="success" role="status"><svg viewBox="0 0 60 60" fill="none" stroke="#4A6644" stroke-width="3"><circle cx="30" cy="30" r="25"/><path d="M19 31l7 7 15-16" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 tabindex="-1">Dziękujemy!</h2><p style="margin-inline:auto">To tylko demo, więc nic nie zostało wysłane. W prawdziwej wersji zapytanie trafi na kontakt@gosciniecuniejow.pl.</p></div>
+     </div>
+     <aside class="contact-cards stagger">
+      <a class="ccard" href="tel:+48632888628"><span class="ic">☎</span><span><small>Telefon</small>+48 63 28 88 628</span></a>
+      <a class="ccard" href="mailto:kontakt@gosciniecuniejow.pl"><span class="ic">✉</span><span><small>E-mail</small>kontakt@gosciniecuniejow.pl</span></a>
+      <a class="ccard" href="https://www.google.com/maps/search/?api=1&query=Go%C5%9Bciniec+Uniej%C3%B3w+Sienkiewicza+137" rel="noopener"><span class="ic">⌖</span><span><small>Adres</small>ul. Sienkiewicza 137, 99-210 Uniejów</span></a>
+      <div class="map"><div><div class="pin"></div><b>Gościniec Uniejów</b><p style="margin:6px auto 0;font-size:14px">Statyczna mapa (do wygenerowania)</p></div></div>
+     </aside>
+    </div></section>
+    
 </main>
 <footer class="footer">
  <div class="wrap">
@@ -488,5 +496,6 @@ dialog.lb button{width:48px;height:48px;border-radius:50%;border:0;background:#f
  <a class="btn btn-ghost" href="tel:+48632888628">☎ Zadzwoń</a>
  <a class="btn" href="../kontakt-rezerwacja/#formularz">Rezerwuj <span class="arr">→</span></a>
 </div>
+<nav class="vswitch" aria-label="Wariant projektu"><span>Wariant</span><a href="../" title="Wariant A: Złota godzina" aria-current=true>A</a><a href="../b/" title="Wariant B: Termy nocą">B</a><a href="../c/" title="Wariant C: Opowieść">C</a></nav>
 </body>
 </html>

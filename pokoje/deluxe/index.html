@@ -412,6 +412,14 @@ dialog.lb button{width:48px;height:48px;border-radius:50%;border:0;background:#f
   .glow{animation:none}
   @view-transition{navigation:none}
 }
+/* Variant switcher (demo only) */
+.vswitch{position:fixed;right:12px;bottom:calc(var(--bar-h) + 18px + env(safe-area-inset-bottom));z-index:58;display:flex;align-items:center;gap:2px;padding:4px 4px 4px 12px;border-radius:999px;background:#1F1A14;color:#fff;box-shadow:0 6px 20px rgb(0 0 0 / .3);font:600 12px/1 var(--sans)}
+.vswitch span{margin-right:6px;opacity:.8}
+.vswitch a{display:grid;place-items:center;min-width:40px;min-height:40px;border-radius:50%;color:#fff;text-decoration:none;font-size:14px;transition:background var(--fast)}
+.vswitch a:hover{background:rgb(255 255 255 / .12)}
+.vswitch a[aria-current]{background:#D6A317;color:#1F1A14}
+.vswitch a:focus-visible{outline:2px solid #5CC8D4;outline-offset:1px}
+@media(min-width:1024px){.vswitch{bottom:20px;right:20px}}
 </style>
 <script src="../../assets/app.js" defer></script>
 </head>
@@ -437,31 +445,31 @@ dialog.lb button{width:48px;height:48px;border-radius:50%;border:0;background:#f
 </div>
 <main id="tresc">
 
-<section class="phero"><div class="wrap">
- <p class="crumbs"><a href="../../">Strona główna</a> / <a href="../../pokoje/">Pokoje</a> / Deluxe</p>
- <div class="room-hero" style="view-transition-name:room-deluxe"><picture><source type="image/avif" srcset="../../img/pokoj-1-480.avif 480w, ../../img/pokoj-1-960.avif 960w" sizes="(min-width:1200px) 1200px, 100vw"><source type="image/webp" srcset="../../img/pokoj-1-480.webp 480w, ../../img/pokoj-1-960.webp 960w" sizes="(min-width:1200px) 1200px, 100vw"><img src="../../img/pokoj-1-480.webp" alt="Pokój Deluxe – zdjęcie poglądowe" width="960" height="720" loading="eager" fetchpriority="high" decoding="async"></picture></div>
-</div></section>
-<section class="section" style="padding-top:24px"><div class="wrap room-layout">
- <div>
-  <p class="label">Pokój</p><h1>Pokój Deluxe w standardzie 3*</h1>
-  <p class="lead">Jasny i przestronny, z widokiem na zielone pola albo ogród. Część pokoi ma balkon, inne duże okna tarasowe.</p>
-  <div class="facts stagger">
-   <div class="fact"><b>Goście</b><span class="ph">do uzupełnienia</span></div>
-   <div class="fact"><b>Powierzchnia</b><span class="ph">do uzupełnienia</span></div>
-   <div class="fact"><b>Łóżka</b><span class="ph">do uzupełnienia</span></div>
-   <div class="fact"><b>Wellness</b>w cenie</div>
-  </div>
-  <h2>Wyposażenie</h2>
-  <ul class="amen reveal"><li>Łóżko z szafką nocną</li><li>Biurko i krzesło</li><li>Szafa i lustro</li><li>Telewizor</li><li>Zestaw do kawy i herbaty</li><li>Ręczniki i szlafrok</li><li>Balkon lub okno tarasowe (w części pokoi)</li><li>Dostęp do jacuzzi, sauny i siłowni</li></ul>
-  <div class="shead reveal" style="margin-top:40px"><h2 style="margin:0">Zdjęcia</h2><div class="car-ctrl"><button class="car-btn" type="button" data-prev aria-label="Poprzednie">←</button><button class="car-btn" type="button" data-next aria-label="Następne">→</button></div></div>
-  <div class="carousel " role="region" aria-label="Zdjęcia pokoju">
+    <section class="phero"><div class="wrap">
+     <p class="crumbs"><a href="../../">Strona główna</a> / <a href="../../pokoje/">Pokoje</a> / Deluxe</p>
+     <div class="room-hero" style="view-transition-name:room-deluxe"><picture><source type="image/avif" srcset="../../img/pokoj-1-480.avif 480w, ../../img/pokoj-1-960.avif 960w" sizes="(min-width:1200px) 1200px, 100vw"><source type="image/webp" srcset="../../img/pokoj-1-480.webp 480w, ../../img/pokoj-1-960.webp 960w" sizes="(min-width:1200px) 1200px, 100vw"><img src="../../img/pokoj-1-480.webp" alt="Pokój Deluxe – zdjęcie poglądowe" width="960" height="720" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+    </div></section>
+    <section class="section" style="padding-top:24px"><div class="wrap room-layout">
+     <div>
+      <p class="label">Pokój</p><h1>Pokój Deluxe w standardzie 3*</h1>
+      <p class="lead">Jasny i przestronny, z widokiem na zielone pola albo ogród. Część pokoi ma balkon, inne duże okna tarasowe.</p>
+      <div class="facts stagger">
+       <div class="fact"><b>Goście</b><span class="ph">do uzupełnienia</span></div>
+       <div class="fact"><b>Powierzchnia</b><span class="ph">do uzupełnienia</span></div>
+       <div class="fact"><b>Łóżka</b><span class="ph">do uzupełnienia</span></div>
+       <div class="fact"><b>Wellness</b>w cenie</div>
+      </div>
+      <h2>Wyposażenie</h2>
+      <ul class="amen reveal"><li>Łóżko z szafką nocną</li><li>Biurko i krzesło</li><li>Szafa i lustro</li><li>Telewizor</li><li>Zestaw do kawy i herbaty</li><li>Ręczniki i szlafrok</li><li>Balkon lub okno tarasowe (w części pokoi)</li><li>Dostęp do jacuzzi, sauny i siłowni</li></ul>
+      <div class="shead reveal" style="margin-top:40px"><h2 style="margin:0">Zdjęcia</h2><div class="car-ctrl"><button class="car-btn" type="button" data-prev aria-label="Poprzednie">←</button><button class="car-btn" type="button" data-next aria-label="Następne">→</button></div></div>
+      <div class="carousel " role="region" aria-label="Zdjęcia pokoju">
  <div class="track" tabindex="0"><div class="card"><div class="media"><picture><source type="image/avif" srcset="../../img/pokoj-3-480.avif 480w, ../../img/pokoj-3-960.avif 960w" sizes="(min-width:1024px) 31vw, 82vw"><source type="image/webp" srcset="../../img/pokoj-3-480.webp 480w, ../../img/pokoj-3-960.webp 960w" sizes="(min-width:1024px) 31vw, 82vw"><img src="../../img/pokoj-3-480.webp" alt="Pokój Deluxe – widok 2" width="960" height="720" loading="lazy" decoding="async"></picture></div></div><div class="card"><div class="media"><picture><source type="image/avif" srcset="../../img/pokoj-2-480.avif 480w, ../../img/pokoj-2-960.avif 960w" sizes="(min-width:1024px) 31vw, 82vw"><source type="image/webp" srcset="../../img/pokoj-2-480.webp 480w, ../../img/pokoj-2-960.webp 960w" sizes="(min-width:1024px) 31vw, 82vw"><img src="../../img/pokoj-2-480.webp" alt="Pokój – widok 3" width="960" height="720" loading="lazy" decoding="async"></picture></div></div><div class="card"><div class="media"><picture><source type="image/avif" srcset="../../img/spa-jacuzzi-480.avif 480w, ../../img/spa-jacuzzi-960.avif 960w" sizes="(min-width:1024px) 31vw, 82vw"><source type="image/webp" srcset="../../img/spa-jacuzzi-480.webp 480w, ../../img/spa-jacuzzi-960.webp 960w" sizes="(min-width:1024px) 31vw, 82vw"><img src="../../img/spa-jacuzzi-480.webp" alt="Strefa wellness" width="960" height="720" loading="lazy" decoding="async"></picture></div></div><div class="card"><div class="media"><picture><source type="image/avif" srcset="../../img/ogrod-kwiaty-480.avif 480w, ../../img/ogrod-kwiaty-960.avif 960w" sizes="(min-width:1024px) 31vw, 82vw"><source type="image/webp" srcset="../../img/ogrod-kwiaty-480.webp 480w, ../../img/ogrod-kwiaty-960.webp 960w" sizes="(min-width:1024px) 31vw, 82vw"><img src="../../img/ogrod-kwiaty-480.webp" alt="Ogród" width="960" height="720" loading="lazy" decoding="async"></picture></div></div></div>
  <div class="dots" aria-hidden="true"></div>
 </div>
- </div>
- <aside><div class="sticky-cta reveal"><p class="label">Rezerwacja</p><h3>Sprawdź wolny termin</h3><p style="color:var(--muted);font-size:15px">Cena zależy od terminu. <span class="ph">ceny po podłączeniu systemu rezerwacji</span></p><a class="btn" style="width:100%" href="../../kontakt-rezerwacja/?pokoj=deluxe#formularz">Zapytaj o termin <span class="arr">→</span></a><p style="margin:12px 0 0;font-size:14px">lub zadzwoń: <a href="tel:+48632888628">+48 63 28 88 628</a></p></div></aside>
-</div></section>
-
+     </div>
+     <aside><div class="sticky-cta reveal"><p class="label">Rezerwacja</p><h3>Sprawdź wolny termin</h3><p style="color:var(--muted);font-size:15px">Cena zależy od terminu. <span class="ph">ceny po podłączeniu systemu rezerwacji</span></p><a class="btn" style="width:100%" href="../../kontakt-rezerwacja/?pokoj=deluxe#formularz">Zapytaj o termin <span class="arr">→</span></a><p style="margin:12px 0 0;font-size:14px">lub zadzwoń: <a href="tel:+48632888628">+48 63 28 88 628</a></p></div></aside>
+    </div></section>
+    
 </main>
 <footer class="footer">
  <div class="wrap">
@@ -478,5 +486,6 @@ dialog.lb button{width:48px;height:48px;border-radius:50%;border:0;background:#f
  <a class="btn btn-ghost" href="tel:+48632888628">☎ Zadzwoń</a>
  <a class="btn" href="../../kontakt-rezerwacja/#formularz">Rezerwuj <span class="arr">→</span></a>
 </div>
+<nav class="vswitch" aria-label="Wariant projektu"><span>Wariant</span><a href="../../" title="Wariant A: Złota godzina" aria-current=true>A</a><a href="../../b/" title="Wariant B: Termy nocą">B</a><a href="../../c/" title="Wariant C: Opowieść">C</a></nav>
 </body>
 </html>

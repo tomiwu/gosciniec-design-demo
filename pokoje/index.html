@@ -412,6 +412,14 @@ dialog.lb button{width:48px;height:48px;border-radius:50%;border:0;background:#f
   .glow{animation:none}
   @view-transition{navigation:none}
 }
+/* Variant switcher (demo only) */
+.vswitch{position:fixed;right:12px;bottom:calc(var(--bar-h) + 18px + env(safe-area-inset-bottom));z-index:58;display:flex;align-items:center;gap:2px;padding:4px 4px 4px 12px;border-radius:999px;background:#1F1A14;color:#fff;box-shadow:0 6px 20px rgb(0 0 0 / .3);font:600 12px/1 var(--sans)}
+.vswitch span{margin-right:6px;opacity:.8}
+.vswitch a{display:grid;place-items:center;min-width:40px;min-height:40px;border-radius:50%;color:#fff;text-decoration:none;font-size:14px;transition:background var(--fast)}
+.vswitch a:hover{background:rgb(255 255 255 / .12)}
+.vswitch a[aria-current]{background:#D6A317;color:#1F1A14}
+.vswitch a:focus-visible{outline:2px solid #5CC8D4;outline-offset:1px}
+@media(min-width:1024px){.vswitch{bottom:20px;right:20px}}
 </style>
 <script src="../assets/app.js" defer></script>
 </head>
@@ -437,21 +445,21 @@ dialog.lb button{width:48px;height:48px;border-radius:50%;border:0;background:#f
 </div>
 <main id="tresc">
 
-<section class="phero"><div class="wrap">
- <p class="crumbs"><a href="../">Strona główna</a> / Pokoje</p>
- <p class="label">Pokoje</p><h1>Pokoje w Gościńcu</h1>
- <p class="lead">Standard, Superior i Deluxe. Opisy wyposażenia z obecnej strony hotelu. <span class="ph">ceny: po podłączeniu systemu rezerwacji</span></p>
-</div></section>
-<section class="section" style="padding-top:16px" aria-labelledby="lista-h"><div class="wrap">
- <h2 id="lista-h" class="sr-only">Lista pokoi</h2>
- <div class="ggrid stagger"><a class="card" href="../kontakt-rezerwacja/?pokoj=standard#formularz"><div class="media"><picture><source type="image/avif" srcset="../img/pokoj-2-480.avif 480w, ../img/pokoj-2-960.avif 960w" sizes="(min-width:1024px) 33vw, 82vw"><source type="image/webp" srcset="../img/pokoj-2-480.webp 480w, ../img/pokoj-2-960.webp 960w" sizes="(min-width:1024px) 33vw, 82vw"><img src="../img/pokoj-2-480.webp" alt="Pokój Standard – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Pokój Standard</h3><div class="tags"><span class=tag>Łazienka</span><span class=tag>Wi-Fi</span><span class=tag>TV</span></div><p>Prywatna łazienka, TV, Wi-Fi. Część pokoi na poddaszu z oknami dachowymi.</p><span class="more">Zapytaj o termin <span class="arr">→</span></span></div></a><a class="card" href="../kontakt-rezerwacja/?pokoj=superior#formularz"><div class="media"><picture><source type="image/avif" srcset="../img/pokoj-4-480.avif 480w, ../img/pokoj-4-960.avif 960w" sizes="(min-width:1024px) 33vw, 82vw"><source type="image/webp" srcset="../img/pokoj-4-480.webp 480w, ../img/pokoj-4-960.webp 960w" sizes="(min-width:1024px) 33vw, 82vw"><img src="../img/pokoj-4-480.webp" alt="Pokój Superior – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Pokój Superior</h3><div class="tags"><span class=tag>Poddasze</span><span class=tag>Wellness</span><span class=tag>Kawa i herbata</span></div><p>Na poddaszu, z oknami dachowymi i biurkiem. Zestaw do kawy i herbaty, dostęp do strefy Wellness.</p><span class="more">Zapytaj o termin <span class="arr">→</span></span></div></a><a class="card" href="../pokoje/deluxe/"><div class="media" style="view-transition-name:room-deluxe"><picture><source type="image/avif" srcset="../img/pokoj-1-480.avif 480w, ../img/pokoj-1-960.avif 960w" sizes="(min-width:1024px) 33vw, 82vw"><source type="image/webp" srcset="../img/pokoj-1-480.webp 480w, ../img/pokoj-1-960.webp 960w" sizes="(min-width:1024px) 33vw, 82vw"><img src="../img/pokoj-1-480.webp" alt="Pokój Deluxe (standard 3*) – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Pokój Deluxe (standard 3*)</h3><div class="tags"><span class=tag>Balkon w części</span><span class=tag>Szlafrok</span><span class=tag>Wellness</span></div><p>Jasny i przestronny, widok na pola lub ogród. Szlafrok, zestaw do kawy, część z balkonem.</p><span class="more">Zobacz pokój <span class="arr">→</span></span></div></a></div>
-</div></section>
-<div class="marquee" aria-label="Udogodnienia"><div class="marquee-track" aria-hidden="true"><span>Jacuzzi</span><span>Sauna fińska</span><span>Siłownia</span><span>Wanna z hydromasażem</span><span>Restauracja</span><span>Ogród i altana</span><span>Plac zabaw</span><span>Sala balowa</span><span>Konferencje</span><span>Termy Uniejów w okolicy</span><span>Dolina Warty</span><span>Jacuzzi</span><span>Sauna fińska</span><span>Siłownia</span><span>Wanna z hydromasażem</span><span>Restauracja</span><span>Ogród i altana</span><span>Plac zabaw</span><span>Sala balowa</span><span>Konferencje</span><span>Termy Uniejów w okolicy</span><span>Dolina Warty</span></div><p class="sr-only">Jacuzzi, Sauna fińska, Siłownia, Wanna z hydromasażem, Restauracja, Ogród i altana, Plac zabaw, Sala balowa, Konferencje, Termy Uniejów w okolicy, Dolina Warty</p><button class="marquee-pause" type="button">❚❚ Pauza</button></div>
-<section class="section alt"><div class="wrap split">
- <div class="pmedia"><picture><source type="image/avif" srcset="../img/pokoj-5-480.avif 480w, ../img/pokoj-5-960.avif 960w" sizes="(min-width:900px) 55vw, 100vw"><source type="image/webp" srcset="../img/pokoj-5-480.webp 480w, ../img/pokoj-5-960.webp 960w" sizes="(min-width:900px) 55vw, 100vw"><img src="../img/pokoj-5-480.webp" alt="Pokój na poddaszu z oknami dachowymi – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture><span class="badge">Poddasze</span></div>
- <div class="reveal"><p class="label">Gwiazdy przez okno</p><h2>Pokoje na poddaszu</h2><p class="lead">Część pokoi Standard i wszystkie Superior są na poddaszu, z oknami dachowymi. Idealne do patrzenia w gwiazdy.</p></div>
-</div></section>
-
+    <section class="phero"><div class="wrap">
+     <p class="crumbs"><a href="../">Strona główna</a> / Pokoje</p>
+     <p class="label">Pokoje</p><h1>Pokoje w Gościńcu</h1>
+     <p class="lead">Standard, Superior i Deluxe. Opisy wyposażenia z obecnej strony hotelu. <span class="ph">ceny: po podłączeniu systemu rezerwacji</span></p>
+    </div></section>
+    <section class="section" style="padding-top:16px" aria-labelledby="lista-h"><div class="wrap">
+     <h2 id="lista-h" class="sr-only">Lista pokoi</h2>
+     <div class="ggrid stagger"><a class="card" href="../kontakt-rezerwacja/?pokoj=standard#formularz"><div class="media"><picture><source type="image/avif" srcset="../img/pokoj-2-480.avif 480w, ../img/pokoj-2-960.avif 960w" sizes="(min-width:1024px) 33vw, 82vw"><source type="image/webp" srcset="../img/pokoj-2-480.webp 480w, ../img/pokoj-2-960.webp 960w" sizes="(min-width:1024px) 33vw, 82vw"><img src="../img/pokoj-2-480.webp" alt="Pokój Standard – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Pokój Standard</h3><div class="tags"><span class=tag>Łazienka</span><span class=tag>Wi-Fi</span><span class=tag>TV</span></div><p>Prywatna łazienka, TV, Wi-Fi. Część pokoi na poddaszu z oknami dachowymi.</p><span class="more">Zapytaj o termin <span class="arr">→</span></span></div></a><a class="card" href="../kontakt-rezerwacja/?pokoj=superior#formularz"><div class="media"><picture><source type="image/avif" srcset="../img/pokoj-4-480.avif 480w, ../img/pokoj-4-960.avif 960w" sizes="(min-width:1024px) 33vw, 82vw"><source type="image/webp" srcset="../img/pokoj-4-480.webp 480w, ../img/pokoj-4-960.webp 960w" sizes="(min-width:1024px) 33vw, 82vw"><img src="../img/pokoj-4-480.webp" alt="Pokój Superior – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Pokój Superior</h3><div class="tags"><span class=tag>Poddasze</span><span class=tag>Wellness</span><span class=tag>Kawa i herbata</span></div><p>Na poddaszu, z oknami dachowymi i biurkiem. Zestaw do kawy i herbaty, dostęp do strefy Wellness.</p><span class="more">Zapytaj o termin <span class="arr">→</span></span></div></a><a class="card" href="../pokoje/deluxe/"><div class="media" style="view-transition-name:room-deluxe"><picture><source type="image/avif" srcset="../img/pokoj-1-480.avif 480w, ../img/pokoj-1-960.avif 960w" sizes="(min-width:1024px) 33vw, 82vw"><source type="image/webp" srcset="../img/pokoj-1-480.webp 480w, ../img/pokoj-1-960.webp 960w" sizes="(min-width:1024px) 33vw, 82vw"><img src="../img/pokoj-1-480.webp" alt="Pokój Deluxe (standard 3*) – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Pokój Deluxe (standard 3*)</h3><div class="tags"><span class=tag>Balkon w części</span><span class=tag>Szlafrok</span><span class=tag>Wellness</span></div><p>Jasny i przestronny, widok na pola lub ogród. Szlafrok, zestaw do kawy, część z balkonem.</p><span class="more">Zobacz pokój <span class="arr">→</span></span></div></a></div>
+    </div></section>
+    <div class="marquee" aria-label="Udogodnienia"><div class="marquee-track" aria-hidden="true"><span>Jacuzzi</span><span>Sauna fińska</span><span>Siłownia</span><span>Wanna z hydromasażem</span><span>Restauracja</span><span>Ogród i altana</span><span>Plac zabaw</span><span>Sala balowa</span><span>Konferencje</span><span>Termy Uniejów w okolicy</span><span>Dolina Warty</span><span>Jacuzzi</span><span>Sauna fińska</span><span>Siłownia</span><span>Wanna z hydromasażem</span><span>Restauracja</span><span>Ogród i altana</span><span>Plac zabaw</span><span>Sala balowa</span><span>Konferencje</span><span>Termy Uniejów w okolicy</span><span>Dolina Warty</span></div><p class="sr-only">Jacuzzi, Sauna fińska, Siłownia, Wanna z hydromasażem, Restauracja, Ogród i altana, Plac zabaw, Sala balowa, Konferencje, Termy Uniejów w okolicy, Dolina Warty</p><button class="marquee-pause" type="button">❚❚ Pauza</button></div>
+    <section class="section alt"><div class="wrap split">
+     <div class="pmedia"><picture><source type="image/avif" srcset="../img/pokoj-5-480.avif 480w, ../img/pokoj-5-960.avif 960w" sizes="(min-width:900px) 55vw, 100vw"><source type="image/webp" srcset="../img/pokoj-5-480.webp 480w, ../img/pokoj-5-960.webp 960w" sizes="(min-width:900px) 55vw, 100vw"><img src="../img/pokoj-5-480.webp" alt="Pokój na poddaszu z oknami dachowymi – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture><span class="badge">Poddasze</span></div>
+     <div class="reveal"><p class="label">Gwiazdy przez okno</p><h2>Pokoje na poddaszu</h2><p class="lead">Część pokoi Standard i wszystkie Superior są na poddaszu, z oknami dachowymi. Idealne do patrzenia w gwiazdy.</p></div>
+    </div></section>
+    
 </main>
 <footer class="footer">
  <div class="wrap">
@@ -468,5 +476,6 @@ dialog.lb button{width:48px;height:48px;border-radius:50%;border:0;background:#f
  <a class="btn btn-ghost" href="tel:+48632888628">☎ Zadzwoń</a>
  <a class="btn" href="../kontakt-rezerwacja/#formularz">Rezerwuj <span class="arr">→</span></a>
 </div>
+<nav class="vswitch" aria-label="Wariant projektu"><span>Wariant</span><a href="../" title="Wariant A: Złota godzina" aria-current=true>A</a><a href="../b/" title="Wariant B: Termy nocą">B</a><a href="../c/" title="Wariant C: Opowieść">C</a></nav>
 </body>
 </html>

@@ -412,6 +412,14 @@ dialog.lb button{width:48px;height:48px;border-radius:50%;border:0;background:#f
   .glow{animation:none}
   @view-transition{navigation:none}
 }
+/* Variant switcher (demo only) */
+.vswitch{position:fixed;right:12px;bottom:calc(var(--bar-h) + 18px + env(safe-area-inset-bottom));z-index:58;display:flex;align-items:center;gap:2px;padding:4px 4px 4px 12px;border-radius:999px;background:#1F1A14;color:#fff;box-shadow:0 6px 20px rgb(0 0 0 / .3);font:600 12px/1 var(--sans)}
+.vswitch span{margin-right:6px;opacity:.8}
+.vswitch a{display:grid;place-items:center;min-width:40px;min-height:40px;border-radius:50%;color:#fff;text-decoration:none;font-size:14px;transition:background var(--fast)}
+.vswitch a:hover{background:rgb(255 255 255 / .12)}
+.vswitch a[aria-current]{background:#D6A317;color:#1F1A14}
+.vswitch a:focus-visible{outline:2px solid #5CC8D4;outline-offset:1px}
+@media(min-width:1024px){.vswitch{bottom:20px;right:20px}}
 </style>
 <script src="../assets/app.js" defer></script>
 </head>
@@ -437,42 +445,42 @@ dialog.lb button{width:48px;height:48px;border-radius:50%;border:0;background:#f
 </div>
 <main id="tresc">
 
-<section class="night" style="margin-top:-68px;padding:140px 0 72px" aria-labelledby="h1">
- <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><div class="grid-lines" aria-hidden="true"></div>
- <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
- <div class="wrap">
-  <p class="crumbs" style="color:var(--night-muted)"><a href="../" style="color:var(--night-muted)">Strona główna</a> / SPA i Termy</p>
-  <p class="label">Termy nocą</p>
-  <h1 id="h1" style="color:var(--night-text);max-width:16ch">Kameralne SPA i&nbsp;<span class="gtext">ciepło term</span></h1>
-  <p class="lead" style="max-width:52ch">Jacuzzi, sauna fińska, wanna z hydromasażem i siłownia w hotelu. Masaże i zabiegi. Termalne baseny Uniejowa w okolicy.</p>
-  <div class="hero-ctas"><a class="btn btn-lg" href="../kontakt-rezerwacja/#formularz">Zarezerwuj pobyt <span class="arr">→</span></a><a class="btn btn-ghost btn-lg" href="#strefy">Zobacz strefy</a></div>
-  <div class="stats stagger">
-   <div class="stat"><b data-count="4">4</b><span>strefy: jacuzzi, sauna, wanna, siłownia</span></div>
-   <div class="stat"><b data-count="8.9">8,9</b><span>ocena gości, Booking.com</span></div>
-   <div class="stat"><b data-count="1135">1135</b><span>opinii, Booking.com</span></div>
-   <div class="stat"><b><span class="ph" style="font-size:16px">? km</span></b><span>do Term Uniejów (do uzupełnienia)</span></div>
-  </div>
- </div>
-</section>
-<section class="night section" id="strefy" aria-labelledby="strefy-h" style="padding-top:24px">
- <div class="glow g2" aria-hidden="true" style="left:-20vmax;right:auto"></div>
- <div class="wrap">
-  <div class="reveal"><p class="label">Strefy</p><h2 id="strefy-h">Co czeka na Ciebie</h2></div>
-  <div class="ggrid stagger" style="margin-top:28px"><article class="gcard"><div class="media"><picture><source type="image/avif" srcset="../img/spa-jacuzzi-480.avif 480w, ../img/spa-jacuzzi-960.avif 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><source type="image/webp" srcset="../img/spa-jacuzzi-480.webp 480w, ../img/spa-jacuzzi-960.webp 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><img src="../img/spa-jacuzzi-480.webp" alt="Jacuzzi – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Jacuzzi</h3><p>Strefa wellness w hotelu, dostępna dla gości pokoi Superior i Deluxe.</p></div></article><article class="gcard"><div class="media"><picture><source type="image/avif" srcset="../img/spa-sauna-480.avif 480w, ../img/spa-sauna-960.avif 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><source type="image/webp" srcset="../img/spa-sauna-480.webp 480w, ../img/spa-sauna-960.webp 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><img src="../img/spa-sauna-480.webp" alt="Sauna fińska – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Sauna fińska</h3><p>Ciepło, które zdejmuje napięcie po dniu w drodze.</p></div></article><article class="gcard"><div class="media"><picture><source type="image/avif" srcset="../img/spa-wanna-480.avif 480w, ../img/spa-wanna-960.avif 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><source type="image/webp" srcset="../img/spa-wanna-480.webp 480w, ../img/spa-wanna-960.webp 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><img src="../img/spa-wanna-480.webp" alt="Wanna z hydromasażem – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Wanna z hydromasażem</h3><p>Aromaterapia i hydromasaż w kameralnej strefie SPA.</p></div></article><article class="gcard"><div class="media"><picture><source type="image/avif" srcset="../img/spa-silownia-480.avif 480w, ../img/spa-silownia-960.avif 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><source type="image/webp" srcset="../img/spa-silownia-480.webp 480w, ../img/spa-silownia-960.webp 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><img src="../img/spa-silownia-480.webp" alt="Siłownia – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Siłownia</h3><p>Dla tych, którzy wolą zacząć dzień od ruchu.</p></div></article><article class="gcard"><div class="media"><picture><source type="image/avif" srcset="../img/spa-balia-480.avif 480w, ../img/spa-balia-960.avif 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><source type="image/webp" srcset="../img/spa-balia-480.webp 480w, ../img/spa-balia-960.webp 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><img src="../img/spa-balia-480.webp" alt="Balia w ogrodzie – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Balia w ogrodzie</h3><p><span class="ph">do potwierdzenia: dostępność i zasady</span></p></div></article><article class="gcard"><div class="media"><picture><source type="image/avif" srcset="../img/termy-480.avif 480w, ../img/termy-960.avif 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><source type="image/webp" srcset="../img/termy-480.webp 480w, ../img/termy-960.webp 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><img src="../img/termy-480.webp" alt="Termy Uniejów – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Termy Uniejów</h3><p>Kompleks basenowy z wodą termalną w Uniejowie. <span class="ph">do uzupełnienia: odległość</span></p></div></article></div>
- </div>
-</section>
-<section class="night section" aria-labelledby="okolica-h">
- <div class="glow g1" aria-hidden="true" style="top:auto;bottom:-30vmax"></div>
- <div class="wrap split">
-  <div class="pmedia"><picture><source type="image/avif" srcset="../img/spa-balia-480.avif 480w, ../img/spa-balia-960.avif 960w" sizes="(min-width:900px) 55vw, 100vw"><source type="image/webp" srcset="../img/spa-balia-480.webp 480w, ../img/spa-balia-960.webp 960w" sizes="(min-width:900px) 55vw, 100vw"><img src="../img/spa-balia-480.webp" alt="Balia z ciepłą wodą w ogrodzie – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div>
-  <div class="reveal"><p class="label">Okolica</p><h2 id="okolica-h">Uniejów poza basenem</h2><p class="lead">Spacer z zielarką po Dolinie Warty, spływ kajakowy, ścieżka rowerowa „Zieleń”, Zamek Arcybiskupów Gnieźnieńskich, Zagroda Młynarska i bulwary.</p><p>Szlaki: Ziemi Uniejowskiej, rowerowy Gorące Źródła, Szlak Bursztynowy, konny szlak majora Hubala.</p></div>
- </div>
-</section>
-<section class="section"><div class="wrap" style="text-align:center">
- <h2 class="reveal">Masaże i zabiegi</h2><p class="lead reveal" style="margin-inline:auto">Oferta zabiegów w hotelowym SPA. <span class="ph">do uzupełnienia: lista zabiegów, czas, rezerwacja</span></p>
- <a class="btn reveal" href="../kontakt-rezerwacja/#formularz">Zapytaj o zabieg <span class="arr">→</span></a>
-</div></section>
-
+    <section class="night" style="margin-top:-68px;padding:140px 0 72px" aria-labelledby="h1">
+     <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><div class="grid-lines" aria-hidden="true"></div>
+     <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+     <div class="wrap">
+      <p class="crumbs" style="color:var(--night-muted)"><a href="../" style="color:var(--night-muted)">Strona główna</a> / SPA i Termy</p>
+      <p class="label">Termy nocą</p>
+      <h1 id="h1" style="color:var(--night-text);max-width:16ch">Kameralne SPA i&nbsp;<span class="gtext">ciepło term</span></h1>
+      <p class="lead" style="max-width:52ch">Jacuzzi, sauna fińska, wanna z hydromasażem i siłownia w hotelu. Masaże i zabiegi. Termalne baseny Uniejowa w okolicy.</p>
+      <div class="hero-ctas"><a class="btn btn-lg" href="../kontakt-rezerwacja/#formularz">Zarezerwuj pobyt <span class="arr">→</span></a><a class="btn btn-ghost btn-lg" href="#strefy">Zobacz strefy</a></div>
+      <div class="stats stagger">
+       <div class="stat"><b data-count="4">4</b><span>strefy: jacuzzi, sauna, wanna, siłownia</span></div>
+       <div class="stat"><b data-count="8.9">8,9</b><span>ocena gości, Booking.com</span></div>
+       <div class="stat"><b data-count="1135">1135</b><span>opinii, Booking.com</span></div>
+       <div class="stat"><b><span class="ph" style="font-size:16px">? km</span></b><span>do Term Uniejów (do uzupełnienia)</span></div>
+      </div>
+     </div>
+    </section>
+    <section class="night section" id="strefy" aria-labelledby="strefy-h" style="padding-top:24px">
+     <div class="glow g2" aria-hidden="true" style="left:-20vmax;right:auto"></div>
+     <div class="wrap">
+      <div class="reveal"><p class="label">Strefy</p><h2 id="strefy-h">Co czeka na Ciebie</h2></div>
+      <div class="ggrid stagger" style="margin-top:28px"><article class="gcard"><div class="media"><picture><source type="image/avif" srcset="../img/spa-jacuzzi-480.avif 480w, ../img/spa-jacuzzi-960.avif 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><source type="image/webp" srcset="../img/spa-jacuzzi-480.webp 480w, ../img/spa-jacuzzi-960.webp 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><img src="../img/spa-jacuzzi-480.webp" alt="Jacuzzi – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Jacuzzi</h3><p>Strefa wellness w hotelu, dostępna dla gości pokoi Superior i Deluxe.</p></div></article><article class="gcard"><div class="media"><picture><source type="image/avif" srcset="../img/spa-sauna-480.avif 480w, ../img/spa-sauna-960.avif 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><source type="image/webp" srcset="../img/spa-sauna-480.webp 480w, ../img/spa-sauna-960.webp 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><img src="../img/spa-sauna-480.webp" alt="Sauna fińska – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Sauna fińska</h3><p>Ciepło, które zdejmuje napięcie po dniu w drodze.</p></div></article><article class="gcard"><div class="media"><picture><source type="image/avif" srcset="../img/spa-wanna-480.avif 480w, ../img/spa-wanna-960.avif 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><source type="image/webp" srcset="../img/spa-wanna-480.webp 480w, ../img/spa-wanna-960.webp 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><img src="../img/spa-wanna-480.webp" alt="Wanna z hydromasażem – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Wanna z hydromasażem</h3><p>Aromaterapia i hydromasaż w kameralnej strefie SPA.</p></div></article><article class="gcard"><div class="media"><picture><source type="image/avif" srcset="../img/spa-silownia-480.avif 480w, ../img/spa-silownia-960.avif 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><source type="image/webp" srcset="../img/spa-silownia-480.webp 480w, ../img/spa-silownia-960.webp 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><img src="../img/spa-silownia-480.webp" alt="Siłownia – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Siłownia</h3><p>Dla tych, którzy wolą zacząć dzień od ruchu.</p></div></article><article class="gcard"><div class="media"><picture><source type="image/avif" srcset="../img/spa-balia-480.avif 480w, ../img/spa-balia-960.avif 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><source type="image/webp" srcset="../img/spa-balia-480.webp 480w, ../img/spa-balia-960.webp 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><img src="../img/spa-balia-480.webp" alt="Balia w ogrodzie – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Balia w ogrodzie</h3><p><span class="ph">do potwierdzenia: dostępność i zasady</span></p></div></article><article class="gcard"><div class="media"><picture><source type="image/avif" srcset="../img/termy-480.avif 480w, ../img/termy-960.avif 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><source type="image/webp" srcset="../img/termy-480.webp 480w, ../img/termy-960.webp 960w" sizes="(min-width:1024px) 33vw, (min-width:700px) 50vw, 100vw"><img src="../img/termy-480.webp" alt="Termy Uniejów – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div><div class="body"><h3>Termy Uniejów</h3><p>Kompleks basenowy z wodą termalną w Uniejowie. <span class="ph">do uzupełnienia: odległość</span></p></div></article></div>
+     </div>
+    </section>
+    <section class="night section" aria-labelledby="okolica-h">
+     <div class="glow g1" aria-hidden="true" style="top:auto;bottom:-30vmax"></div>
+     <div class="wrap split">
+      <div class="pmedia"><picture><source type="image/avif" srcset="../img/spa-balia-480.avif 480w, ../img/spa-balia-960.avif 960w" sizes="(min-width:900px) 55vw, 100vw"><source type="image/webp" srcset="../img/spa-balia-480.webp 480w, ../img/spa-balia-960.webp 960w" sizes="(min-width:900px) 55vw, 100vw"><img src="../img/spa-balia-480.webp" alt="Balia z ciepłą wodą w ogrodzie – zdjęcie poglądowe" width="960" height="720" loading="lazy" decoding="async"></picture></div>
+      <div class="reveal"><p class="label">Okolica</p><h2 id="okolica-h">Uniejów poza basenem</h2><p class="lead">Spacer z zielarką po Dolinie Warty, spływ kajakowy, ścieżka rowerowa „Zieleń”, Zamek Arcybiskupów Gnieźnieńskich, Zagroda Młynarska i bulwary.</p><p>Szlaki: Ziemi Uniejowskiej, rowerowy Gorące Źródła, Szlak Bursztynowy, konny szlak majora Hubala.</p></div>
+     </div>
+    </section>
+    <section class="section"><div class="wrap" style="text-align:center">
+     <h2 class="reveal">Masaże i zabiegi</h2><p class="lead reveal" style="margin-inline:auto">Oferta zabiegów w hotelowym SPA. <span class="ph">do uzupełnienia: lista zabiegów, czas, rezerwacja</span></p>
+     <a class="btn reveal" href="../kontakt-rezerwacja/#formularz">Zapytaj o zabieg <span class="arr">→</span></a>
+    </div></section>
+    
 </main>
 <footer class="footer">
  <div class="wrap">
@@ -489,5 +497,6 @@ dialog.lb button{width:48px;height:48px;border-radius:50%;border:0;background:#f
  <a class="btn btn-ghost" href="tel:+48632888628">☎ Zadzwoń</a>
  <a class="btn" href="../kontakt-rezerwacja/#formularz">Rezerwuj <span class="arr">→</span></a>
 </div>
+<nav class="vswitch" aria-label="Wariant projektu"><span>Wariant</span><a href="../" title="Wariant A: Złota godzina" aria-current=true>A</a><a href="../b/" title="Wariant B: Termy nocą">B</a><a href="../c/" title="Wariant C: Opowieść">C</a></nav>
 </body>
 </html>
